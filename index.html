@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f1419">
+<title>Crypto Dashboard Demo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f1419, #1a1f2e);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.login-container {
+    background: #1a1f2e;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    border: 1px solid #2d333f;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.binance-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.binance-logo svg {
+    width: 180px;
+    height: auto;
+}
+
+.demo-label {
+    display: inline-block;
+    background: rgba(243,186,47,.12);
+    color: #f3ba2f;
+    border: 1px solid rgba(243,186,47,.4);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.login-header h1 {
+    color: #f3ba2f;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.login-header p {
+    color: #848e9c;
+    font-size: 14px;
+}
+
+.input-toggle {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.input-toggle input {
+    display: none;
+}
+
+.input-toggle label {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #2d333f;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #848e9c;
+}
+
+.input-toggle input:checked + label {
+    background: #f3ba2f;
+    color: #0f1419;
+    border-color: #f3ba2f;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e8e8e8;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    background: #0f1419;
+    border: 1px solid #2d333f;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #f3ba2f;
+}
+
+.form-group input::placeholder {
+    color: #6c757d;
+}
+
+.continue-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg,#f3ba2f,#fcc951);
+    color: #0f1419;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.continue-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(243,186,47,.25);
+}
+
+.continue-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.error-message {
+    background: rgba(255,107,107,.1);
+    color: #ff6b6b;
+}
+
+.success-message {
+    background: rgba(82,196,26,.1);
+    color: #52c41a;
+}
+
+.input-field {
+    display: none;
+}
+
+.input-field.active {
+    display: block;
+}
+
+.demo-notice {
+    margin-top: 20px;
+    text-align: center;
+    color: #848e9c;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media(max-width:480px) {
+    .login-container {
+        padding: 30px 20px;
+    }
+
+    .login-header h1 {
+        font-size: 23px;
+    }
+
+    .binance-logo svg {
+        width: 145px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+<div class="login-container">
+
+    <div class="login-header">
+
+        <div class="binance-logo">
+            <svg viewBox="0 0 180 40"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <g fill="#f3ba2f">
+                    <polygon points="20,5 25,10 20,15 15,10"/>
+                    <polygon points="10,15 15,20 10,25 5,20"/>
+                    <polygon points="30,15 35,20 30,25 25,20"/>
+                    <polygon points="20,25 25,30 20,35 15,30"/>
+                    <polygon points="20,15 25,20 20,25 15,20"/>
+                </g>
+
+                <text x="45" y="26"
+                      font-family="Arial"
+                      font-size="22"
+                      font-weight="bold"
+                      fill="#f3ba2f">
+                    BINANCE
+                </text>
+            </svg>
+        </div>
+
+        <div class="demo-label">DEMO EXPERIENCE</div>
+
+        <h1>Welcome Back</h1>
+        <p>Continue to the dashboard demo</p>
+
+    </div>
+
+    <form id="loginForm">
+
+        <div class="input-toggle">
+
+            <input type="radio"
+                   id="emailOption"
+                   name="inputType"
+                   value="email"
+                   checked>
+
+            <label for="emailOption">Email</label>
+
+            <input type="radio"
+                   id="phoneOption"
+                   name="inputType"
+                   value="phone">
+
+            <label for="phoneOption">Phone</label>
+
+        </div>
+
+        <div class="message error-message"
+             id="errorMessage"></div>
+
+        <div class="message success-message"
+             id="successMessage"></div>
+
+        <div class="input-field active"
+             id="emailField">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email address"
+                       autocomplete="off">
+            </div>
+
+        </div>
+
+        <div class="input-field"
+             id="phoneField">
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+
+                <input type="tel"
+                       id="phone"
+                       placeholder="Enter your phone number"
+                       autocomplete="off">
+            </div>
+
+        </div>
+
+        <button type="submit"
+                class="continue-btn"
+                id="continueBtn">
+
+            Continue
+
+        </button>
+
+    </form>
+
+    <div class="demo-notice">
+        This is an independent demonstration page.
+        It is not operated by or affiliated with Binance.
+        No passwords or authentication credentials are requested.
+    </div>
+
+</div>
+</div>
+
+<script>
+const loginForm = document.getElementById('loginForm');
+
+const emailOption = document.getElementById('emailOption');
+const phoneOption = document.getElementById('phoneOption');
+
+const emailField = document.getElementById('emailField');
+const phoneField = document.getElementById('phoneField');
+
+const emailInput = document.getElementById('email');
+const phoneInput = document.getElementById('phone');
+
+const errorMessage = document.getElementById('errorMessage');
+const successMessage = document.getElementById('successMessage');
+
+const continueBtn = document.getElementById('continueBtn');
+
+// Dashboard destination
+const redirectURL =
+    'https://binancecomdashboard.vercel.app/';
+
+// Email / Phone selection
+emailOption.addEventListener('change', function() {
+
+    emailField.classList.add('active');
+    phoneField.classList.remove('active');
+
+    emailInput.focus();
+
+});
+
+phoneOption.addEventListener('change', function() {
+
+    phoneField.classList.add('active');
+    emailField.classList.remove('active');
+
+    phoneInput.focus();
+
+});
+
+// Form submission
+loginForm.addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    errorMessage.style.display = 'none';
+    successMessage.style.display = 'none';
+
+    const value = emailOption.checked
+        ? emailInput.value.trim()
+        : phoneInput.value.trim();
+
+    if (!value) {
+
+        errorMessage.textContent =
+            'Please enter your email address or phone number.';
+
+        errorMessage.style.display = 'block';
+        return;
+
+    }
+
+    if (emailOption.checked) {
+
+        const emailRegex =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(value)) {
+
+            errorMessage.textContent =
+                'Please enter a valid email address.';
+
+            errorMessage.style.display = 'block';
+            return;
+
+        }
+
+    }
+
+    if (phoneOption.checked) {
+
+        const digits = value.replace(/\D/g, '');
+
+        if (digits.length < 10 || digits.length > 15) {
+
+            errorMessage.textContent =
+                'Please enter a valid phone number.';
+
+            errorMessage.style.display = 'block';
+            return;
+
+        }
+
+    }
+
+    continueBtn.disabled = true;
+    continueBtn.textContent = 'Redirecting...';
+
+    successMessage.textContent =
+        'Details accepted for this demo. Redirecting...';
+
+    successMessage.style.display = 'block';
+
+    setTimeout(function() {
+
+        window.location.assign(redirectURL);
+
+    }, 1500);
+
+});
+</script>
+
+</body>
+</html>
